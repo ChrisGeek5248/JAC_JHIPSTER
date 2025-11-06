@@ -1,0 +1,192 @@
+<div>
+  <h2 id="page-heading" data-cy="AlmaHeading">
+    <span jhiTranslate="jacApp.alma.home.title">Almas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="jacApp.alma.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-alma"
+        [routerLink]="['/alma/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jacApp.alma.home.createLabel">Create a new Alma</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="almas?.length === 0">
+    <span jhiTranslate="jacApp.alma.home.notFound">No Almas found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="almas && almas.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="name">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.name">Name</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="email">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.email">Email</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="phone">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.phone">Phone</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="department">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.department">Department</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="municipality">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.municipality">Municipality</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="colony">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.colony">Colony</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="description">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.description">Description</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="foto">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.foto">Foto</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="blobformat">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.blobformat">Blobformat</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="datebirth">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.datebirth">Datebirth</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="social">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.social">Social</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="document">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.document">Document</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ocupation">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.ocupation">Ocupation</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="memberSince">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.alma.memberSince">Member Since</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let alma of almas; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/alma', alma.id, 'view']">{{ alma.id }}</a>
+          </td>
+          <td>{{ alma.name }}</td>
+          <td>{{ alma.email }}</td>
+          <td>{{ alma.phone }}</td>
+          <td>{{ alma.department }}</td>
+          <td>{{ alma.municipality }}</td>
+          <td>{{ alma.colony }}</td>
+          <td>{{ alma.description }}</td>
+          <td>
+            <a *ngIf="alma.foto" (click)="openFile(alma.foto, alma.fotoContentType)">
+              <img [src]="'data:' + alma.fotoContentType + ';base64,' + alma.foto" style="max-height: 30px" alt="alma image" />
+            </a>
+            <span *ngIf="alma.foto">{{ alma.fotoContentType }}, {{ byteSize(alma.foto) }}</span>
+          </td>
+          <td>{{ alma.blobformat }}</td>
+          <td>{{ alma.datebirth | formatMediumDate }}</td>
+          <td>{{ alma.social }}</td>
+          <td>{{ alma.document }}</td>
+          <td>{{ alma.ocupation }}</td>
+          <td>{{ alma.memberSince | formatMediumDate }}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/alma', alma.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+              </a>
+
+              <a [routerLink]="['/alma', alma.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+              </a>
+
+              <button type="submit" (click)="delete(alma)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="almas && almas.length > 0">
+    <div class="d-flex justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628062608",
+  "entityTableName": "alma",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "phone",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "department",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "municipality",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "colony",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "foto",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "image"
+    },
+    {
+      "fieldName": "blobformat",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "datebirth",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "social",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "document",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "ocupation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "memberSince",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "name": "Alma",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no"
+}

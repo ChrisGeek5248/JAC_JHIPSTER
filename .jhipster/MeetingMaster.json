@@ -1,0 +1,53 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628063408",
+  "entityTableName": "meeting_master",
+  "fields": [
+    {
+      "fieldName": "datemeeting",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "ofrenda",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "visitacor",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "visitatu",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "realizada",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "note",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "doneby",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "foto",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "image"
+    },
+    {
+      "fieldName": "evento",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "tema",
+      "fieldType": "String"
+    }
+  ],
+  "name": "MeetingMaster",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no"
+}

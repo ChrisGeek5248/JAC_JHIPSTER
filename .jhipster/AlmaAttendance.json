@@ -1,0 +1,38 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628063208",
+  "entityTableName": "alma_attendance",
+  "fields": [
+    {
+      "fieldName": "permiso",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "asistio",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "privilegio",
+      "fieldType": "String"
+    }
+  ],
+  "name": "AlmaAttendance",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "codigocelupaz",
+      "otherEntityName": "almaHistory",
+      "relationshipName": "almaHistory",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "datemeeting",
+      "otherEntityName": "meetingMaster",
+      "relationshipName": "meetingMaster",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

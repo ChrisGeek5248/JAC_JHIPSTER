@@ -11,7 +11,23 @@
     <property name="datetimeType" value="datetime(6)" dbms="mariadb"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628062608_added_entity_Alma.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628062708_added_entity_CellType.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628062808_added_entity_Cell.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628062908_added_entity_Member.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063008_added_entity_Privilege.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063108_added_entity_AlmaHistory.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063208_added_entity_AlmaAttendance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063308_added_entity_Attendance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063408_added_entity_MeetingMaster.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063508_added_entity_UserPermission.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628062608_added_entity_MaintenanceUser.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20250628062808_added_entity_constraints_Cell.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063108_added_entity_constraints_AlmaHistory.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063208_added_entity_constraints_AlmaAttendance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063308_added_entity_constraints_Attendance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250628063508_added_entity_constraints_UserPermission.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

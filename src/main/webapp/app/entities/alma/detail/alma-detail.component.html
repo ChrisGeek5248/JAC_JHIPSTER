@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="alma">
+      <h2 data-cy="almaDetailsHeading"><span jhiTranslate="jacApp.alma.detail.title">Alma</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ alma.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.name">Name</span></dt>
+        <dd>
+          <span>{{ alma.name }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.email">Email</span></dt>
+        <dd>
+          <span>{{ alma.email }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.phone">Phone</span></dt>
+        <dd>
+          <span>{{ alma.phone }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.department">Department</span></dt>
+        <dd>
+          <span>{{ alma.department }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.municipality">Municipality</span></dt>
+        <dd>
+          <span>{{ alma.municipality }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.colony">Colony</span></dt>
+        <dd>
+          <span>{{ alma.colony }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.description">Description</span></dt>
+        <dd>
+          <span>{{ alma.description }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.foto">Foto</span></dt>
+        <dd>
+          <div *ngIf="alma.foto">
+            <a (click)="openFile(alma.foto, alma.fotoContentType)">
+              <img [src]="'data:' + alma.fotoContentType + ';base64,' + alma.foto" style="max-width: 100%" alt="alma image" />
+            </a>
+            {{ alma.fotoContentType }}, {{ byteSize(alma.foto) }}
+          </div>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.blobformat">Blobformat</span></dt>
+        <dd>
+          <span>{{ alma.blobformat }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.datebirth">Datebirth</span></dt>
+        <dd>
+          <span>{{ alma.datebirth | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.social">Social</span></dt>
+        <dd>
+          <span>{{ alma.social }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.document">Document</span></dt>
+        <dd>
+          <span>{{ alma.document }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.ocupation">Ocupation</span></dt>
+        <dd>
+          <span>{{ alma.ocupation }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.alma.memberSince">Member Since</span></dt>
+        <dd>
+          <span>{{ alma.memberSince | formatMediumDate }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/alma', alma.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

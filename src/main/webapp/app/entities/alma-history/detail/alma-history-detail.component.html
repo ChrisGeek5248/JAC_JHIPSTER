@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="almaHistory">
+      <h2 data-cy="almaHistoryDetailsHeading"><span jhiTranslate="jacApp.almaHistory.detail.title">Alma History</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ almaHistory.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaHistory.fecha">Fecha</span></dt>
+        <dd>
+          <span>{{ almaHistory.fecha | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaHistory.fechafin">Fechafin</span></dt>
+        <dd>
+          <span>{{ almaHistory.fechafin | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaHistory.sector">Sector</span></dt>
+        <dd>
+          <span>{{ almaHistory.sector }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaHistory.codigocelupaz">Codigocelupaz</span></dt>
+        <dd>
+          <span>{{ almaHistory.codigocelupaz }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaHistory.alma">Alma</span></dt>
+        <dd>
+          <div *ngIf="almaHistory.alma">
+            <a [routerLink]="['/alma', almaHistory.alma.id, 'view']">{{ almaHistory.alma.name }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaHistory.cell">Cell</span></dt>
+        <dd>
+          <div *ngIf="almaHistory.cell">
+            <a [routerLink]="['/cell', almaHistory.cell.id, 'view']">{{ almaHistory.cell.description }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaHistory.privilege">Privilege</span></dt>
+        <dd>
+          <div *ngIf="almaHistory.privilege">
+            <a [routerLink]="['/privilege', almaHistory.privilege.id, 'view']">{{ almaHistory.privilege.name }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/alma-history', almaHistory.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

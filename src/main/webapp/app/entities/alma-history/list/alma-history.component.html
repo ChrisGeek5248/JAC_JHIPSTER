@@ -1,0 +1,150 @@
+<div>
+  <h2 id="page-heading" data-cy="AlmaHistoryHeading">
+    <span jhiTranslate="jacApp.almaHistory.home.title">Alma Histories</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="jacApp.almaHistory.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-alma-history"
+        [routerLink]="['/alma-history/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jacApp.almaHistory.home.createLabel">Create a new Alma History</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="almaHistories?.length === 0">
+    <span jhiTranslate="jacApp.almaHistory.home.notFound">No Alma Histories found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="almaHistories && almaHistories.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="fecha">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.almaHistory.fecha">Fecha</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="fechafin">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.almaHistory.fechafin">Fechafin</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="sector">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.almaHistory.sector">Sector</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="codigocelupaz">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.almaHistory.codigocelupaz">Codigocelupaz</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="alma.name">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.almaHistory.alma">Alma</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="cell.description">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.almaHistory.cell">Cell</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="privilege.name">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.almaHistory.privilege">Privilege</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let almaHistory of almaHistories; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/alma-history', almaHistory.id, 'view']">{{ almaHistory.id }}</a>
+          </td>
+          <td>{{ almaHistory.fecha | formatMediumDate }}</td>
+          <td>{{ almaHistory.fechafin | formatMediumDate }}</td>
+          <td>{{ almaHistory.sector }}</td>
+          <td>{{ almaHistory.codigocelupaz }}</td>
+          <td>
+            <div *ngIf="almaHistory.alma">
+              <a [routerLink]="['/alma', almaHistory.alma.id, 'view']">{{ almaHistory.alma.name }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="almaHistory.cell">
+              <a [routerLink]="['/cell', almaHistory.cell.id, 'view']">{{ almaHistory.cell.description }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="almaHistory.privilege">
+              <a [routerLink]="['/privilege', almaHistory.privilege.id, 'view']">{{ almaHistory.privilege.name }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/alma-history', almaHistory.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+              </a>
+
+              <a [routerLink]="['/alma-history', almaHistory.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+              </a>
+
+              <button type="submit" (click)="delete(almaHistory)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="almaHistories && almaHistories.length > 0">
+    <div class="d-flex justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

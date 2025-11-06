@@ -1,0 +1,26 @@
+{
+  "jacApp": {
+    "cell": {
+      "home": {
+        "title": "Cells",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Cell",
+        "createOrEditLabel": "Créer ou éditer un Cell",
+        "notFound": "Aucun Cell trouvé"
+      },
+      "created": "Un nouveau Cell a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Cell avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Cell avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Cell {{ id }} ?"
+      },
+      "detail": {
+        "title": "Cell"
+      },
+      "id": "ID",
+      "startDate": "Start Date",
+      "description": "Description",
+      "cellType": "Cell Type"
+    }
+  }
+}

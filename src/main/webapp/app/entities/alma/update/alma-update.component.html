@@ -1,0 +1,190 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-alma-heading" data-cy="AlmaCreateUpdateHeading" jhiTranslate="jacApp.alma.home.createOrEditLabel">
+        Create or edit a Alma
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.name" for="field_name">Name</label>
+          <input type="text" class="form-control" name="name" id="field_name" data-cy="name" formControlName="name" />
+          <div *ngIf="editForm.get('name')!.invalid && (editForm.get('name')!.dirty || editForm.get('name')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('name')?.errors?.required" jhiTranslate="entity.validation.required"
+              >This field is required.</small
+            >
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.email" for="field_email">Email</label>
+          <input type="text" class="form-control" name="email" id="field_email" data-cy="email" formControlName="email" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.phone" for="field_phone">Phone</label>
+          <input type="text" class="form-control" name="phone" id="field_phone" data-cy="phone" formControlName="phone" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.department" for="field_department">Department</label>
+          <input
+            type="text"
+            class="form-control"
+            name="department"
+            id="field_department"
+            data-cy="department"
+            formControlName="department"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.municipality" for="field_municipality">Municipality</label>
+          <input
+            type="text"
+            class="form-control"
+            name="municipality"
+            id="field_municipality"
+            data-cy="municipality"
+            formControlName="municipality"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.colony" for="field_colony">Colony</label>
+          <input type="text" class="form-control" name="colony" id="field_colony" data-cy="colony" formControlName="colony" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.description" for="field_description">Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.foto" for="field_foto">Foto</label>
+          <div>
+            <img
+              [src]="'data:' + editForm.get('fotoContentType')!.value + ';base64,' + editForm.get('foto')!.value"
+              style="max-height: 100px"
+              *ngIf="editForm.get('foto')!.value"
+              alt="alma image"
+            />
+            <div *ngIf="editForm.get('foto')!.value" class="form-text text-danger clearfix">
+              <span class="pull-start">{{ editForm.get('fotoContentType')!.value }}, {{ byteSize(editForm.get('foto')!.value!) }}</span>
+              <button
+                type="button"
+                (click)="clearInputImage('foto', 'fotoContentType', 'file_foto')"
+                class="btn btn-secondary btn-xs pull-end"
+              >
+                <fa-icon icon="times"></fa-icon>
+              </button>
+            </div>
+            <input
+              type="file"
+              id="file_foto"
+              data-cy="foto"
+              (change)="setFileData($event, 'foto', true)"
+              accept="image/*"
+              jhiTranslate="entity.action.addimage"
+            />
+          </div>
+          <input type="hidden" class="form-control" name="foto" id="field_foto" data-cy="foto" formControlName="foto" />
+          <input type="hidden" class="form-control" name="fotoContentType" id="field_fotoContentType" formControlName="fotoContentType" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.blobformat" for="field_blobformat">Blobformat</label>
+          <input
+            type="text"
+            class="form-control"
+            name="blobformat"
+            id="field_blobformat"
+            data-cy="blobformat"
+            formControlName="blobformat"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.datebirth" for="field_datebirth">Datebirth</label>
+          <div class="input-group">
+            <input
+              id="field_datebirth"
+              data-cy="datebirth"
+              type="text"
+              class="form-control"
+              name="datebirth"
+              ngbDatepicker
+              #datebirthDp="ngbDatepicker"
+              formControlName="datebirth"
+            />
+            <button type="button" class="btn btn-secondary" (click)="datebirthDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.social" for="field_social">Social</label>
+          <input type="text" class="form-control" name="social" id="field_social" data-cy="social" formControlName="social" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.document" for="field_document">Document</label>
+          <input type="text" class="form-control" name="document" id="field_document" data-cy="document" formControlName="document" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.ocupation" for="field_ocupation">Ocupation</label>
+          <input type="text" class="form-control" name="ocupation" id="field_ocupation" data-cy="ocupation" formControlName="ocupation" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.alma.memberSince" for="field_memberSince">Member Since</label>
+          <div class="input-group">
+            <input
+              id="field_memberSince"
+              data-cy="memberSince"
+              type="text"
+              class="form-control"
+              name="memberSince"
+              ngbDatepicker
+              #memberSinceDp="ngbDatepicker"
+              formControlName="memberSince"
+            />
+            <button type="button" class="btn btn-secondary" (click)="memberSinceDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

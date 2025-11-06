@@ -1,0 +1,24 @@
+{
+  "jacApp": {
+    "cellType": {
+      "home": {
+        "title": "CellTypes",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Cell Type",
+        "createOrEditLabel": "Créer ou éditer un Cell Type",
+        "notFound": "Aucun Cell Type trouvé"
+      },
+      "created": "Un nouveau Cell Type a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Cell Type avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Cell Type avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Cell Type {{ id }} ?"
+      },
+      "detail": {
+        "title": "Cell Type"
+      },
+      "id": "ID",
+      "name": "Name"
+    }
+  }
+}

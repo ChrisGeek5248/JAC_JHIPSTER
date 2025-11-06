@@ -1,0 +1,37 @@
+{
+  "jacApp": {
+    "alma": {
+      "home": {
+        "title": "Almas",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Alma",
+        "createOrEditLabel": "Créer ou éditer un Alma",
+        "notFound": "Aucun Alma trouvé"
+      },
+      "created": "Un nouveau Alma a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Alma avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Alma avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Alma {{ id }} ?"
+      },
+      "detail": {
+        "title": "Alma"
+      },
+      "id": "ID",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "department": "Department",
+      "municipality": "Municipality",
+      "colony": "Colony",
+      "description": "Description",
+      "foto": "Foto",
+      "blobformat": "Blobformat",
+      "datebirth": "Datebirth",
+      "social": "Social",
+      "document": "Document",
+      "ocupation": "Ocupation",
+      "memberSince": "Member Since"
+    }
+  }
+}

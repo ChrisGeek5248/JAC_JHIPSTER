@@ -7,7 +7,18 @@
       "jhipster-needle-menu-add-element": "JHipster will add additional menu entries here (do not translate!)",
       "entities": {
         "main": "Entities",
-        "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)"
+        "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)",
+        "alma": "Alma",
+        "cellType": "Cell Type",
+        "cell": "Cell",
+        "member": "Member",
+        "privilege": "Privilege",
+        "almaHistory": "Alma History",
+        "almaAttendance": "Alma Attendance",
+        "attendance": "Attendance",
+        "meetingMaster": "Meeting Master",
+        "userPermission": "User Permission",
+        "maintenanceUser": "Maintenance User"
       },
       "account": {
         "main": "Account",

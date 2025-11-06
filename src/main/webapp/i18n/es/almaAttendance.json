@@ -1,0 +1,28 @@
+{
+  "jacApp": {
+    "almaAttendance": {
+      "home": {
+        "title": "Alma Attendances",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Alma Attendance",
+        "createOrEditLabel": "Crear o editar Alma Attendance",
+        "notFound": "Ningún Alma Attendances encontrado"
+      },
+      "created": "Un nuevo Alma Attendance ha sido creado con el identificador {{ param }}",
+      "updated": "Un Alma Attendance ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Alma Attendance ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Alma Attendance {{ id }}?"
+      },
+      "detail": {
+        "title": "Alma Attendance"
+      },
+      "id": "ID",
+      "permiso": "Permiso",
+      "asistio": "Asistio",
+      "privilegio": "Privilegio",
+      "almaHistory": "Alma History",
+      "meetingMaster": "Meeting Master"
+    }
+  }
+}

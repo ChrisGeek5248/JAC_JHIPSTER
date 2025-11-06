@@ -1,0 +1,25 @@
+{
+  "jacApp": {
+    "maintenanceUser": {
+      "home": {
+        "title": "Maintenance Users",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Maintenance User",
+        "createOrEditLabel": "Create or edit a Maintenance User",
+        "notFound": "No Maintenance Users found"
+      },
+      "created": "A new Maintenance User is created with identifier {{ param }}",
+      "updated": "A Maintenance User is updated with identifier {{ param }}",
+      "deleted": "A Maintenance User is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Maintenance User {{ id }}?"
+      },
+      "detail": {
+        "title": "Maintenance User"
+      },
+      "id": "ID",
+      "login": "Login",
+      "codigocelupaz": "Codigocelupaz"
+    }
+  }
+}

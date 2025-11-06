@@ -33,7 +33,7 @@ spring:
   liquibase:
     # Remove 'faker' if you do not want the sample data to be loaded automatically
     contexts: dev, faker
-    url: jdbc:mariadb://localhost:3306/JAC?useLegacyDatetimeCode=false
+    url: jdbc:mariadb://localhost:3306/CELUPAZ?useLegacyDatetimeCode=false
   mail:
     host: localhost
     port: 25
@@ -42,7 +42,7 @@ spring:
   messages:
     cache-duration: PT1S # 1 second, see the ISO 8601 standard
   r2dbc:
-    url: r2dbc:mariadb://localhost:3306/JAC?useLegacyDatetimeCode=false
+    url: r2dbc:mariadb://localhost:3306/CELUPAZ?useLegacyDatetimeCode=false
     username: root
     password:
   thymeleaf:

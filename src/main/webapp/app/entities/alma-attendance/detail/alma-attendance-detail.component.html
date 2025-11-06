@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="almaAttendance">
+      <h2 data-cy="almaAttendanceDetailsHeading"><span jhiTranslate="jacApp.almaAttendance.detail.title">Alma Attendance</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ almaAttendance.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaAttendance.permiso">Permiso</span></dt>
+        <dd>
+          <span>{{ almaAttendance.permiso }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaAttendance.asistio">Asistio</span></dt>
+        <dd>
+          <span>{{ almaAttendance.asistio }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaAttendance.privilegio">Privilegio</span></dt>
+        <dd>
+          <span>{{ almaAttendance.privilegio }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaAttendance.almaHistory">Alma History</span></dt>
+        <dd>
+          <div *ngIf="almaAttendance.almaHistory">
+            <a [routerLink]="['/alma-history', almaAttendance.almaHistory.id, 'view']">{{ almaAttendance.almaHistory.codigocelupaz }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="jacApp.almaAttendance.meetingMaster">Meeting Master</span></dt>
+        <dd>
+          <div *ngIf="almaAttendance.meetingMaster">
+            <a [routerLink]="['/meeting-master', almaAttendance.meetingMaster.id, 'view']">{{
+              almaAttendance.meetingMaster.datemeeting
+            }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/alma-attendance', almaAttendance.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

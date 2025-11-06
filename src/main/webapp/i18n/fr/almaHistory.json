@@ -1,0 +1,30 @@
+{
+  "jacApp": {
+    "almaHistory": {
+      "home": {
+        "title": "AlmaHistories",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Alma History",
+        "createOrEditLabel": "Créer ou éditer un Alma History",
+        "notFound": "Aucun Alma History trouvé"
+      },
+      "created": "Un nouveau Alma History a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Alma History avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Alma History avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Alma History {{ id }} ?"
+      },
+      "detail": {
+        "title": "Alma History"
+      },
+      "id": "ID",
+      "fecha": "Fecha",
+      "fechafin": "Fechafin",
+      "sector": "Sector",
+      "codigocelupaz": "Codigocelupaz",
+      "alma": "Alma",
+      "cell": "Cell",
+      "privilege": "Privilege"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628063508",
+  "entityTableName": "user_permission",
+  "fields": [
+    {
+      "fieldName": "codigocelupaz",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "UserPermission",
+  "relationships": [
+    {
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "relationshipName": "user",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipWithBuiltInEntity": true
+    }
+  ],
+  "searchEngine": "no"
+}

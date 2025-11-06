@@ -1,0 +1,44 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="attendance">
+      <h2 data-cy="attendanceDetailsHeading"><span jhiTranslate="jacApp.attendance.detail.title">Attendance</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ attendance.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.attendance.isNew">Is New</span></dt>
+        <dd>
+          <span>{{ attendance.isNew }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.attendance.member">Member</span></dt>
+        <dd>
+          <div *ngIf="attendance.member">
+            <a [routerLink]="['/member', attendance.member.id, 'view']">{{ attendance.member.name }}</a>
+          </div>
+        </dd>
+        <dt><span jhiTranslate="jacApp.attendance.meetingMaster">Meeting Master</span></dt>
+        <dd>
+          <div *ngIf="attendance.meetingMaster">
+            <a [routerLink]="['/meeting-master', attendance.meetingMaster.id, 'view']">{{ attendance.meetingMaster.datemeeting }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/attendance', attendance.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

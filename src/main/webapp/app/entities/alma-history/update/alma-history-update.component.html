@@ -1,0 +1,131 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-alma-history-heading" data-cy="AlmaHistoryCreateUpdateHeading" jhiTranslate="jacApp.almaHistory.home.createOrEditLabel">
+        Create or edit a Alma History
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaHistory.fecha" for="field_fecha">Fecha</label>
+          <div class="input-group">
+            <input
+              id="field_fecha"
+              data-cy="fecha"
+              type="text"
+              class="form-control"
+              name="fecha"
+              ngbDatepicker
+              #fechaDp="ngbDatepicker"
+              formControlName="fecha"
+            />
+            <button type="button" class="btn btn-secondary" (click)="fechaDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+          <div *ngIf="editForm.get('fecha')!.invalid && (editForm.get('fecha')!.dirty || editForm.get('fecha')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('fecha')?.errors?.required" jhiTranslate="entity.validation.required"
+              >This field is required.</small
+            >
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaHistory.fechafin" for="field_fechafin">Fechafin</label>
+          <div class="input-group">
+            <input
+              id="field_fechafin"
+              data-cy="fechafin"
+              type="text"
+              class="form-control"
+              name="fechafin"
+              ngbDatepicker
+              #fechafinDp="ngbDatepicker"
+              formControlName="fechafin"
+            />
+            <button type="button" class="btn btn-secondary" (click)="fechafinDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+          <div *ngIf="editForm.get('fechafin')!.invalid && (editForm.get('fechafin')!.dirty || editForm.get('fechafin')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('fechafin')?.errors?.required"
+              jhiTranslate="entity.validation.required"
+              >This field is required.</small
+            >
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaHistory.sector" for="field_sector">Sector</label>
+          <input type="number" class="form-control" name="sector" id="field_sector" data-cy="sector" formControlName="sector" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaHistory.codigocelupaz" for="field_codigocelupaz">Codigocelupaz</label>
+          <input
+            type="text"
+            class="form-control"
+            name="codigocelupaz"
+            id="field_codigocelupaz"
+            data-cy="codigocelupaz"
+            formControlName="codigocelupaz"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaHistory.alma" for="field_alma">Alma</label>
+          <select class="form-control" id="field_alma" data-cy="alma" name="alma" formControlName="alma" [compareWith]="compareAlma">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="almaOption" *ngFor="let almaOption of almasSharedCollection">{{ almaOption.name }}</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaHistory.cell" for="field_cell">Cell</label>
+          <select class="form-control" id="field_cell" data-cy="cell" name="cell" formControlName="cell" [compareWith]="compareCell">
+            <option [ngValue]="null"></option>
+            <option [ngValue]="cellOption" *ngFor="let cellOption of cellsSharedCollection">{{ cellOption.description }}</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaHistory.privilege" for="field_privilege">Privilege</label>
+          <select
+            class="form-control"
+            id="field_privilege"
+            data-cy="privilege"
+            name="privilege"
+            formControlName="privilege"
+            [compareWith]="comparePrivilege"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="privilegeOption" *ngFor="let privilegeOption of privilegesSharedCollection">
+              {{ privilegeOption.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

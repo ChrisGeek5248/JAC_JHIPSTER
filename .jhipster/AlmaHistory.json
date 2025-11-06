@@ -1,0 +1,51 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628063108",
+  "entityTableName": "alma_history",
+  "fields": [
+    {
+      "fieldName": "fecha",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechafin",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "sector",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "codigocelupaz",
+      "fieldType": "String"
+    }
+  ],
+  "name": "AlmaHistory",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "alma",
+      "relationshipName": "alma",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "description",
+      "otherEntityName": "cell",
+      "relationshipName": "cell",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "privilege",
+      "relationshipName": "privilege",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

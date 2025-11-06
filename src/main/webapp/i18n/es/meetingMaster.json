@@ -1,0 +1,33 @@
+{
+  "jacApp": {
+    "meetingMaster": {
+      "home": {
+        "title": "Meeting Masters",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Meeting Master",
+        "createOrEditLabel": "Crear o editar Meeting Master",
+        "notFound": "Ningún Meeting Masters encontrado"
+      },
+      "created": "Un nuevo Meeting Master ha sido creado con el identificador {{ param }}",
+      "updated": "Un Meeting Master ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Meeting Master ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Meeting Master {{ id }}?"
+      },
+      "detail": {
+        "title": "Meeting Master"
+      },
+      "id": "ID",
+      "datemeeting": "Datemeeting",
+      "ofrenda": "Ofrenda",
+      "visitacor": "Visitacor",
+      "visitatu": "Visitatu",
+      "realizada": "Realizada",
+      "note": "Note",
+      "doneby": "Doneby",
+      "foto": "Foto",
+      "evento": "Evento",
+      "tema": "Tema"
+    }
+  }
+}

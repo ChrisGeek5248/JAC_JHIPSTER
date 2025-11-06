@@ -1,0 +1,77 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="meetingMaster">
+      <h2 data-cy="meetingMasterDetailsHeading"><span jhiTranslate="jacApp.meetingMaster.detail.title">Meeting Master</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ meetingMaster.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.datemeeting">Datemeeting</span></dt>
+        <dd>
+          <span>{{ meetingMaster.datemeeting | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.ofrenda">Ofrenda</span></dt>
+        <dd>
+          <span>{{ meetingMaster.ofrenda }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.visitacor">Visitacor</span></dt>
+        <dd>
+          <span>{{ meetingMaster.visitacor }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.visitatu">Visitatu</span></dt>
+        <dd>
+          <span>{{ meetingMaster.visitatu }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.realizada">Realizada</span></dt>
+        <dd>
+          <span>{{ meetingMaster.realizada }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.note">Note</span></dt>
+        <dd>
+          <span>{{ meetingMaster.note }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.doneby">Doneby</span></dt>
+        <dd>
+          <span>{{ meetingMaster.doneby }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.foto">Foto</span></dt>
+        <dd>
+          <div *ngIf="meetingMaster.foto">
+            <a (click)="openFile(meetingMaster.foto, meetingMaster.fotoContentType)">
+              <img
+                [src]="'data:' + meetingMaster.fotoContentType + ';base64,' + meetingMaster.foto"
+                style="max-width: 100%"
+                alt="meetingMaster image"
+              />
+            </a>
+            {{ meetingMaster.fotoContentType }}, {{ byteSize(meetingMaster.foto) }}
+          </div>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.evento">Evento</span></dt>
+        <dd>
+          <span>{{ meetingMaster.evento }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.meetingMaster.tema">Tema</span></dt>
+        <dd>
+          <span>{{ meetingMaster.tema }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/meeting-master', meetingMaster.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

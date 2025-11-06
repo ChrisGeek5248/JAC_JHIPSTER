@@ -1,0 +1,16 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628063008",
+  "entityTableName": "privilege",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Privilege",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no"
+}

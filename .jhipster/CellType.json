@@ -1,0 +1,16 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628062708",
+  "entityTableName": "cell_type",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "CellType",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no"
+}

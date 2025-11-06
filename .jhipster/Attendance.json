@@ -1,0 +1,30 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628063308",
+  "entityTableName": "attendance",
+  "fields": [
+    {
+      "fieldName": "isNew",
+      "fieldType": "Boolean"
+    }
+  ],
+  "name": "Attendance",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "member",
+      "relationshipName": "member",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "datemeeting",
+      "otherEntityName": "meetingMaster",
+      "relationshipName": "meetingMaster",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

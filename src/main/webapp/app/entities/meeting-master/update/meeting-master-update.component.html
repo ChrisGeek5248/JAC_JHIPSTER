@@ -1,0 +1,137 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-meeting-master-heading"
+        data-cy="MeetingMasterCreateUpdateHeading"
+        jhiTranslate="jacApp.meetingMaster.home.createOrEditLabel"
+      >
+        Create or edit a Meeting Master
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.datemeeting" for="field_datemeeting">Datemeeting</label>
+          <div class="input-group">
+            <input
+              id="field_datemeeting"
+              data-cy="datemeeting"
+              type="text"
+              class="form-control"
+              name="datemeeting"
+              ngbDatepicker
+              #datemeetingDp="ngbDatepicker"
+              formControlName="datemeeting"
+            />
+            <button type="button" class="btn btn-secondary" (click)="datemeetingDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+          <div *ngIf="editForm.get('datemeeting')!.invalid && (editForm.get('datemeeting')!.dirty || editForm.get('datemeeting')!.touched)">
+            <small
+              class="form-text text-danger"
+              *ngIf="editForm.get('datemeeting')?.errors?.required"
+              jhiTranslate="entity.validation.required"
+              >This field is required.</small
+            >
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.ofrenda" for="field_ofrenda">Ofrenda</label>
+          <input type="number" class="form-control" name="ofrenda" id="field_ofrenda" data-cy="ofrenda" formControlName="ofrenda" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.visitacor" for="field_visitacor">Visitacor</label>
+          <input type="checkbox" class="form-check" name="visitacor" id="field_visitacor" data-cy="visitacor" formControlName="visitacor" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.visitatu" for="field_visitatu">Visitatu</label>
+          <input type="checkbox" class="form-check" name="visitatu" id="field_visitatu" data-cy="visitatu" formControlName="visitatu" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.realizada" for="field_realizada">Realizada</label>
+          <input type="checkbox" class="form-check" name="realizada" id="field_realizada" data-cy="realizada" formControlName="realizada" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.note" for="field_note">Note</label>
+          <input type="text" class="form-control" name="note" id="field_note" data-cy="note" formControlName="note" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.doneby" for="field_doneby">Doneby</label>
+          <input type="text" class="form-control" name="doneby" id="field_doneby" data-cy="doneby" formControlName="doneby" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.foto" for="field_foto">Foto</label>
+          <div>
+            <img
+              [src]="'data:' + editForm.get('fotoContentType')!.value + ';base64,' + editForm.get('foto')!.value"
+              style="max-height: 100px"
+              *ngIf="editForm.get('foto')!.value"
+              alt="meetingMaster image"
+            />
+            <div *ngIf="editForm.get('foto')!.value" class="form-text text-danger clearfix">
+              <span class="pull-start">{{ editForm.get('fotoContentType')!.value }}, {{ byteSize(editForm.get('foto')!.value!) }}</span>
+              <button
+                type="button"
+                (click)="clearInputImage('foto', 'fotoContentType', 'file_foto')"
+                class="btn btn-secondary btn-xs pull-end"
+              >
+                <fa-icon icon="times"></fa-icon>
+              </button>
+            </div>
+            <input
+              type="file"
+              id="file_foto"
+              data-cy="foto"
+              (change)="setFileData($event, 'foto', true)"
+              accept="image/*"
+              jhiTranslate="entity.action.addimage"
+            />
+          </div>
+          <input type="hidden" class="form-control" name="foto" id="field_foto" data-cy="foto" formControlName="foto" />
+          <input type="hidden" class="form-control" name="fotoContentType" id="field_fotoContentType" formControlName="fotoContentType" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.evento" for="field_evento">Evento</label>
+          <input type="checkbox" class="form-check" name="evento" id="field_evento" data-cy="evento" formControlName="evento" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.meetingMaster.tema" for="field_tema">Tema</label>
+          <input type="text" class="form-control" name="tema" id="field_tema" data-cy="tema" formControlName="tema" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

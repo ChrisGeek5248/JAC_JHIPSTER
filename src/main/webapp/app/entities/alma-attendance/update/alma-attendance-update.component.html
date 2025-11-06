@@ -1,0 +1,94 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-alma-attendance-heading"
+        data-cy="AlmaAttendanceCreateUpdateHeading"
+        jhiTranslate="jacApp.almaAttendance.home.createOrEditLabel"
+      >
+        Create or edit a Alma Attendance
+      </h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" jhiTranslate="global.field.id" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaAttendance.permiso" for="field_permiso">Permiso</label>
+          <input type="text" class="form-control" name="permiso" id="field_permiso" data-cy="permiso" formControlName="permiso" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaAttendance.asistio" for="field_asistio">Asistio</label>
+          <input type="checkbox" class="form-check" name="asistio" id="field_asistio" data-cy="asistio" formControlName="asistio" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaAttendance.privilegio" for="field_privilegio">Privilegio</label>
+          <input
+            type="text"
+            class="form-control"
+            name="privilegio"
+            id="field_privilegio"
+            data-cy="privilegio"
+            formControlName="privilegio"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaAttendance.almaHistory" for="field_almaHistory">Alma History</label>
+          <select
+            class="form-control"
+            id="field_almaHistory"
+            data-cy="almaHistory"
+            name="almaHistory"
+            formControlName="almaHistory"
+            [compareWith]="compareAlmaHistory"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="almaHistoryOption" *ngFor="let almaHistoryOption of almaHistoriesSharedCollection">
+              {{ almaHistoryOption.alma?.name || 'Sin nombre' }}
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" jhiTranslate="jacApp.almaAttendance.meetingMaster" for="field_meetingMaster">Meeting Master</label>
+          <select
+            class="form-control"
+            id="field_meetingMaster"
+            data-cy="meetingMaster"
+            name="meetingMaster"
+            formControlName="meetingMaster"
+            [compareWith]="compareMeetingMaster"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="meetingMasterOption" *ngFor="let meetingMasterOption of meetingMastersSharedCollection">
+              {{ meetingMasterOption.datemeeting }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

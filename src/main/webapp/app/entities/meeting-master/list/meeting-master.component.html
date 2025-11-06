@@ -1,0 +1,168 @@
+<div>
+  <h2 id="page-heading" data-cy="MeetingMasterHeading">
+    <span jhiTranslate="jacApp.meetingMaster.home.title">Meeting Masters</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span jhiTranslate="jacApp.meetingMaster.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-meeting-master"
+        [routerLink]="['/meeting-master/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jacApp.meetingMaster.home.createLabel">Create a new Meeting Master</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="meetingMasters?.length === 0">
+    <span jhiTranslate="jacApp.meetingMaster.home.notFound">No Meeting Masters found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="meetingMasters && meetingMasters.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="datemeeting">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.datemeeting">Datemeeting</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ofrenda">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.ofrenda">Ofrenda</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="visitacor">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.visitacor">Visitacor</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="visitatu">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.visitatu">Visitatu</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="realizada">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.realizada">Realizada</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="note">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.note">Note</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="doneby">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.doneby">Doneby</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="foto">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.foto">Foto</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="evento">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.evento">Evento</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="tema">
+            <div class="d-flex">
+              <span jhiTranslate="jacApp.meetingMaster.tema">Tema</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let meetingMaster of meetingMasters; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/meeting-master', meetingMaster.id, 'view']">{{ meetingMaster.id }}</a>
+          </td>
+          <td>{{ meetingMaster.datemeeting | formatMediumDate }}</td>
+          <td>{{ meetingMaster.ofrenda }}</td>
+          <td>{{ meetingMaster.visitacor }}</td>
+          <td>{{ meetingMaster.visitatu }}</td>
+          <td>{{ meetingMaster.realizada }}</td>
+          <td>{{ meetingMaster.note }}</td>
+          <td>{{ meetingMaster.doneby }}</td>
+          <td>
+            <a *ngIf="meetingMaster.foto" (click)="openFile(meetingMaster.foto, meetingMaster.fotoContentType)">
+              <img
+                [src]="'data:' + meetingMaster.fotoContentType + ';base64,' + meetingMaster.foto"
+                style="max-height: 30px"
+                alt="meetingMaster image"
+              />
+            </a>
+            <span *ngIf="meetingMaster.foto">{{ meetingMaster.fotoContentType }}, {{ byteSize(meetingMaster.foto) }}</span>
+          </td>
+          <td>{{ meetingMaster.evento }}</td>
+          <td>{{ meetingMaster.tema }}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/meeting-master', meetingMaster.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+              </a>
+
+              <a [routerLink]="['/meeting-master', meetingMaster.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+              </a>
+
+              <button type="submit" (click)="delete(meetingMaster)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="meetingMasters && meetingMasters.length > 0">
+    <div class="d-flex justify-content-center">
+      <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }"></jhi-item-count>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems"
+        [page]="page"
+        [pageSize]="itemsPerPage"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      ></ngb-pagination>
+    </div>
+  </div>
+</div>

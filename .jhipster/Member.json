@@ -1,0 +1,44 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628062908",
+  "entityTableName": "member",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "phone",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "department",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "municipality",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "colony",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "datebirth",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "codigocelupaz",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Member",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no"
+}

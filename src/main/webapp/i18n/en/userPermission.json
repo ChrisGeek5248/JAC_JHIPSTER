@@ -1,0 +1,25 @@
+{
+  "jacApp": {
+    "userPermission": {
+      "home": {
+        "title": "User Permissions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new User Permission",
+        "createOrEditLabel": "Create or edit a User Permission",
+        "notFound": "No User Permissions found"
+      },
+      "created": "A new User Permission is created with identifier {{ param }}",
+      "updated": "A User Permission is updated with identifier {{ param }}",
+      "deleted": "A User Permission is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete User Permission {{ id }}?"
+      },
+      "detail": {
+        "title": "User Permission"
+      },
+      "id": "ID",
+      "codigocelupaz": "Codigocelupaz",
+      "user": "User"
+    }
+  }
+}

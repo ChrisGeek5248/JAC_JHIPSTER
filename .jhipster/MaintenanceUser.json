@@ -1,0 +1,21 @@
+{
+  "applications": "*",
+  "changelogDate": "20250628062608",
+  "entityTableName": "maintenance_user",
+  "fields": [
+    {
+      "fieldName": "login",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "codigocelupaz",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "MaintenanceUser",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no"
+}

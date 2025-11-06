@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="member">
+      <h2 data-cy="memberDetailsHeading"><span jhiTranslate="jacApp.member.detail.title">Member</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ member.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.member.name">Name</span></dt>
+        <dd>
+          <span>{{ member.name }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.member.email">Email</span></dt>
+        <dd>
+          <span>{{ member.email }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.member.phone">Phone</span></dt>
+        <dd>
+          <span>{{ member.phone }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.member.department">Department</span></dt>
+        <dd>
+          <span>{{ member.department }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.member.municipality">Municipality</span></dt>
+        <dd>
+          <span>{{ member.municipality }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.member.colony">Colony</span></dt>
+        <dd>
+          <span>{{ member.colony }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.member.datebirth">Datebirth</span></dt>
+        <dd>
+          <span>{{ member.datebirth | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="jacApp.member.codigocelupaz">Codigocelupaz</span></dt>
+        <dd>
+          <span>{{ member.codigocelupaz }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/member', member.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+      </button>
+    </div>
+  </div>
+</div>
